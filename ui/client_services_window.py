@@ -64,9 +64,15 @@ class ClientServicesWindow(MainWindow):
             for index, status in enumerate(AccountStatus)
         ]
 
-        return ["1001", "Eric", "Brightwater", "erictarrant@gmail.com", [
+        return ["1001", "Eric", "Tarrant", "erictarrant@gmail.com", [
         ["1001", "1001", "100.00", active],
-        ]],
+        ]], ["1002", "Oli", "Sykes", "oliversykes@gmail.com", [
+        ["1002", "1002", "500.00", active],
+        ]], ["1003", "Corey", "Taylor", "coreytaylor@gmail.com", [
+        ["1003", "1003", "1500.00", active],
+        ]], ["1002", "Oli", "Sykes", "oliversykes@gmail.com", [
+        ["1002", "1002", "500.00", active],
+        ]]
         
 
     def __reset_ui(self) -> None:
