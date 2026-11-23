@@ -4,6 +4,9 @@ __author__ = "Eric Tarrant"
 __version__ = "1.0.0"
 from ui.base.main_window import MainWindow
 from ui.base.transaction_dialog import TransactionDialog
+from account.account_status import AccountStatus
+from account.client import Client
+from account.bank_account import BankAccount
 class ClientServicesWindow(MainWindow):
 
     def __init__(self):
@@ -11,9 +14,7 @@ class ClientServicesWindow(MainWindow):
         super().__init__()
  
         self.setWindowTitle("Yarrow-Mullein Bank :: Client Services")
-        
-        # self.__initialize_menu_bar()
-        
+                
         self.__clients = [] 
 
 
@@ -40,6 +41,26 @@ class ClientServicesWindow(MainWindow):
 
         self.__reset_ui()
 
+    def load_client_data(self) -> List:
+        clients = self.get_clients()
+        has_four_clients = len(clients) == 4
+        has_single_account = any(len(client.accounts) == 1 for client in clients)
+        has_more_than_one_account = any(len(client.accounts) >= 1 for client in clients)
+        has_one_active_account = any(account.status == AccountStatus.ACTIVE
+        
+        for client in clients
+        for account in client.accounts)
+        present_statuses = {account.status for account in Account}
+        account_in_the_list_have_every_account_status = set(AccountStatus).issubset(
+        present_statuses)
+        
+        for client in data:
+            client_id, first_name, last_name, email, accounts = client
+        print(f"Client: {first_name} {last_name} ({client_id}) - {email}")
+
+        
+        
+        return clients       
 
     def __reset_ui(self) -> None:
         self._client_number_line_edit.clear()
@@ -55,6 +76,7 @@ class ClientServicesWindow(MainWindow):
         self.__reset_ui()
 
     def __on_about_triggered(self) -> None:
+        
         pass
 
     def __on_input_changed(self) -> None:
