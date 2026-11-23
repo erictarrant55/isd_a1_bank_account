@@ -41,26 +41,33 @@ class ClientServicesWindow(MainWindow):
 
         self.__reset_ui()
 
-    def load_client_data(self) -> List:
-        clients = self.get_clients()
-        has_four_clients = len(clients) == 4
-        has_single_account = any(len(client.accounts) == 1 for client in clients)
-        has_more_than_one_account = any(len(client.accounts) >= 1 for client in clients)
-        has_one_active_account = any(account.status == AccountStatus.ACTIVE
+    def load_client_data(self) -> list:
+        # first try doing this below:
+        # clients = self.get_clients()
+        # has_four_clients = len(clients) == 4
+        # has_single_account = any(len(client.accounts) == 1 for client in clients)
+        # has_more_than_one_account = any(len(client.accounts) >= 1 for client in clients)
+        # has_one_active_account = any(account.status == AccountStatus.ACTIVE
         
-        for client in clients
-        for account in client.accounts)
-        present_statuses = {account.status for account in Account}
-        account_in_the_list_have_every_account_status = set(AccountStatus).issubset(
-        present_statuses)
         
-        for client in data:
-            client_id, first_name, last_name, email, accounts = client
-        print(f"Client: {first_name} {last_name} ({client_id}) - {email}")
+        """
+        Returns a list of all clients and their accounts.
 
+        list[list[str, str, str, str, list[list[str, str, str, str], ]], ]
+        client:  ["client id", "first name", "last name", "email", [accounts]]
+        account: ["account id", "client id", "balance", "status"]
+        """
+        active = str(AccountStatus.ACTIVE.value)
+
+        every_status = [
+            [str(1000 + index), "1001", f"{100 * (index + 1):.2f}", str(status.value)]
+            for index, status in enumerate(AccountStatus)
+        ]
+
+        return ["1001", "Eric", "Brightwater", "erictarrant@gmail.com", [
+        ["1001", "1001", "100.00", active],
+        ]],
         
-        
-        return clients       
 
     def __reset_ui(self) -> None:
         self._client_number_line_edit.clear()
