@@ -5,7 +5,7 @@ __version__ = "1.0.0"
 
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import QMessageBox, QTableWidgetItem
-
+from ui.client_transaction_dialog import ClientTransactionDialog, AboutDialog
 from ui.base.main_window import MainWindow
 from ui.base.transaction_dialog import TransactionDialog
 from account.account_status import AccountStatus
@@ -78,8 +78,9 @@ class ClientServicesWindow(MainWindow):
 
     @Slot()
     def __on_about_triggered(self) -> None:
-        QMessageBox.about(self, "About", "Application description here.")
-
+        dialog = AboutDialog()
+        dialog.exec()
+    
     @Slot()
     def __on_input_changed(self) -> None:
         self._search_error_label.setText("")
@@ -117,3 +118,5 @@ class ClientServicesWindow(MainWindow):
         account_name = item.text()
         account_id = item.data(Qt.ItemDataRole.UserRole)
         self._load_account_details(account_id)
+    
+    

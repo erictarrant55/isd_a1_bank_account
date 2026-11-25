@@ -1,12 +1,16 @@
 """Defines the ClientTransactionDialog class."""
-from PySide6.QtCore import Slot
-from PySide6.QtWidgets import QMessageBox, QTableWidgetItem
+from PySide6.QtCore import Qt, Slot
+from PySide6.QtWidgets import (
+    QDialog,
+    QLabel,
+    QMessageBox,
+    QPushButton,
+    QVBoxLayout,
+)
+
+from account.bank_account import BankAccount
 from ui.base.transaction_dialog import TransactionDialog
 
-from ui.base.main_window import MainWindow
-from account.account_status import AccountStatus
-from account.client import Client
-from account.bank_account import BankAccount
 
 class ClientTransactionDialog(TransactionDialog):
 
@@ -40,23 +44,18 @@ class ClientTransactionDialog(TransactionDialog):
         except ValueError:
             self.transaction_error_label.setText("Please enter a valid amount.")
             return
-        self._transaction_error_label.clear
+        self._transaction_error_label.clear()
         transaction_type = self.transaction_type_combobox.currentText()
         amount_formatted = f"${amount:,.2f}"
 
         # Confirmation for message box
-
         confirm_msg_box = QMessageBox(self)
         confirm_msg_box.setWindowTitle("Process Transaction")
         confirm_msg_box.setIcon(QMessageBox.Icon.Question)
-        confirm_msg_box.setText(
-            f"{transaction_type} {amount_formatted}\nComplete this transaction?"
-        )
+        confirm_msg_box.setText(f"{transaction_type} {amount_formatted}\nComplete this transaction?")
+        
         confirm_msg_box.setStandardButtons(
-            QMessageBox.StandardButton.Yes
-            | QMessageBox.StandardButton.No
-            | QMessageBox.StandardButton.Cancel
-        )
+            QMessageBox.StandardButton.Yes| QMessageBox.StandardButton.No| QMessageBox.StandardButton.Cancel)
         confirm_msg_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
 
         msg_reply = confirm_msg_box.exec()
@@ -74,9 +73,36 @@ class ClientTransactionDialog(TransactionDialog):
 
                 self.done(0)
             except Exception:
-                QMessageBox.critical(
-                    self,
-                    "Transaction Error!",
-                    "An error occurred while processing the transaction.",
-                )
+                QMessageBox.critical(self,"Transaction Error!",
+                    "An error occurred while processing the transaction.",)
                 self.done(1)
+
+class AboutDialog(QDialog):
+    """Represents a dialog window displaying information about the application."""
+
+    def __init__(self):
+        """Initializes a new instance of the AboutDialog class."""
+        super().__init__()
+
+        self.setWindowTitle("About Yarrow-Mullein Bank")
+        layout = QVBoxLayout()
+
+        app_name_label = QLabel("Yarrow-Mullein Bank")
+        app_name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        app_name_label.setStyleSheet("font-size: 20pt;")
+
+        version_label = QLabel("Version 1.0.0")
+        version_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        author_label = QLabel("Author: Eric Tarrant")
+        author_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        email_label = QLabel("Email: etarrant@rrc.ca")
+        email_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        layout.addWidget(app_name_label)
+        layout.addWidget(version_label)
+        layout.addWidget(author_label)
+        layout.addWidget(email_label)
+
+        self.setLayout(layout)
+
