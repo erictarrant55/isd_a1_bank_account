@@ -117,22 +117,25 @@ class ClientServicesWindow(MainWindow):
         item = self._account_table.item(row, 0)
         if item is None:
             return
-        account_name = item.text()
-        account_id = item.data(Qt.ItemDataRole.UserRole)
-        self._load_account_details(account_id)
-    
-    Slot()
-    def _load_account_details(self, account_id: str | None) -> None:
-        if not account_id:
-            return
+
+        account_id = item.text()
         client_id = self._client_number_line_edit.text().strip()
+
         for client in self.__clients:
             if client[0] == client_id:
-                for account in client[4]:
-                    if account[0] == account_id:
-                           # Open your transaction dialog or update account details here
-                        QMessageBox.information(
-                            self,
-                            "Account Selected",
-                            f"Account: {account[0]}\nBalance: ${account[2]}\nStatus: {account[3]}",)
-                        return    
+                for account_data in client[4]:
+                    if account_data[0] == account_id:
+                        account = BankAccount(
+                            int(account_data[0]),
+                            int(account_data[1]),
+                            float(account_data[2]),
+                        )
+                        dialog = ClientTransactionDialog(account)
+                        if dialog.exec() == 0:
+                            account_data[2] = f"{account.balance:.2f}"
+                            self._account_table.setItem(
+                                row, 1, QTableWidgetItem(f"${account.balance:.2f}")
+                            )
+                        return
+
+    
