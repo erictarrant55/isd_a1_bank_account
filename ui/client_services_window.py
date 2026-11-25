@@ -3,7 +3,7 @@
 __author__ = "Eric Tarrant"
 __version__ = "1.0.0"
 
-from PySide6.QtCore import Slot
+from PySide6.QtCore import Slot, Qt
 from PySide6.QtWidgets import QMessageBox, QTableWidgetItem
 from ui.client_transaction_dialog import ClientTransactionDialog, AboutDialog
 from ui.base.main_window import MainWindow
@@ -110,13 +110,29 @@ class ClientServicesWindow(MainWindow):
 
         self._search_error_label.setText(f"Client number {client_id} not found.")
 
+
+    
     @Slot(int, int)
     def __on_account_selected(self, row: int, column: int) -> None:
-        item = self.accounts_table.item(row, 0)
+        item = self._account_table.item(row, 0)
         if item is None:
             return
         account_name = item.text()
         account_id = item.data(Qt.ItemDataRole.UserRole)
         self._load_account_details(account_id)
     
-    
+    Slot()
+    def _load_account_details(self, account_id: str | None) -> None:
+        if not account_id:
+            return
+        client_id = self._client_number_line_edit.text().strip()
+        for client in self.__clients:
+            if client[0] == client_id:
+                for account in client[4]:
+                    if account[0] == account_id:
+                           # Open your transaction dialog or update account details here
+                        QMessageBox.information(
+                            self,
+                            "Account Selected",
+                            f"Account: {account[0]}\nBalance: ${account[2]}\nStatus: {account[3]}",)
+                        return    
