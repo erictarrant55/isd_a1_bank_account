@@ -42,4 +42,41 @@ class ClientTransactionDialog(TransactionDialog):
             return
         self._transaction_error_label.clear
         transaction_type = self.transaction_type_combobox.currentText()
-        formatted_amount = f"${amount:,.2f}"
+        amount_formatted = f"${amount:,.2f}"
+
+        # Confirmation for message box
+
+        confirm_msg_box = QMessageBox(self)
+        confirm_msg_box.setWindowTitle("Process Transaction")
+        confirm_msg_box.setIcon(QMessageBox.Icon.Question)
+        confirm_msg_box.setText(
+            f"{transaction_type} {amount_formatted}\nComplete this transaction?"
+        )
+        confirm_msg_box.setStandardButtons(
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No
+            | QMessageBox.StandardButton.Cancel
+        )
+        confirm_msg_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
+
+        msg_reply = confirm_msg_box.exec()
+
+        if msg_reply == QMessageBox.StandardButton.Cancel:
+            return
+        elif msg_reply == QMessageBox.StandardButton.No:
+            self.done(0)
+        elif msg_reply == QMessageBox.StandardButton.Yes:
+            try:
+                if transaction_type.lower() == "deposit":
+                    self._account.deposit(amount)
+                elif transaction_type.lower() == "withdraw":
+                    self._account.withdraw(amount)
+
+                self.done(0)
+            except Exception:
+                QMessageBox.critical(
+                    self,
+                    "Transaction Error!",
+                    "An error occurred while processing the transaction.",
+                )
+                self.done(1)
