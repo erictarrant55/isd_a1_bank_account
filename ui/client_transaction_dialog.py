@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from decimal import Decimal
 from account.bank_account import BankAccount
 from ui.base.transaction_dialog import TransactionDialog
 
@@ -21,7 +22,7 @@ class ClientTransactionDialog(TransactionDialog):
             account (BankAccount): The bank account the transaction will be applied to.
         """
         super().__init__()
-        self.setWindowTitle("Yarrow-Mullein Bank :: Account Details")
+        self.setWindowTitle("Yarrow-Mullein Bank :: Account Transaction")
         self.__account = account
         self.__initialize_widgets()
 
@@ -37,9 +38,10 @@ class ClientTransactionDialog(TransactionDialog):
         self._transaction_type_combobox.setCurrentIndex(-1)
         self._amount_line_edit.setPlaceholderText("Amount")
         self._transaction_error_label.clear()
-
+        self._transaction_type_combobox.setFocus()
         self._process_transaction_button.setDefault(True)
         self._process_transaction_button.clicked.connect(self.__on_process_transaction_button)
+        self._amount_line_edit.clear()
 
     @Slot()
     def __on_process_transaction_button(self) -> None:
@@ -59,7 +61,7 @@ class ClientTransactionDialog(TransactionDialog):
             self._transaction_error_label.setText("Please choose a transaction type.")
             return
         try:
-            amount = float(self._amount_line_edit.text())
+            amount = Decimal(self._amount_line_edit.text())
             if amount <= 0:
                 raise ValueError
         except ValueError:
@@ -108,8 +110,9 @@ class AboutDialog(QDialog):
     def __init__(self):
         """Initializes a new instance of the AboutDialog class.
 
-        Builds a centered, vertically stacked layout showing the application
-        name, version, author, and contact email.
+        Builds the design of the AboutDialog that is centered and has a
+        vertically stacked layout. It as well shows the author, email of author
+        and the version.
         """
         super().__init__()
 

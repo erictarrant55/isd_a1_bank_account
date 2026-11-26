@@ -11,6 +11,7 @@ from ui.base.transaction_dialog import TransactionDialog
 from account.account_status import AccountStatus
 from account.client import Client
 from account.bank_account import BankAccount
+from decimal import Decimal
 
 class ClientServicesWindow(MainWindow):
     """Represents the main window manage accounts of clients."""
@@ -21,9 +22,10 @@ class ClientServicesWindow(MainWindow):
         Sets the window title, initializes the widgets and loads the client data.
         """
         super().__init__()
+        
+        self.__clients = self.load_client_data()
         self.setWindowTitle("Yarrow-Mullein Bank :: Client Services")
         self.__initialize_widgets()
-        self.__clients = self.load_client_data()
 
     def __initialize_widgets(self) -> None:
         """Initializes the widgets in the window.
@@ -55,9 +57,12 @@ class ClientServicesWindow(MainWindow):
         
         Returns:
             list: The client records, each containing the client's details and
-                a list of that client's accounts.
+                  a list of that client's accounts.
         """
+        inactive = str(AccountStatus.INACTIVE.value)
         active = str(AccountStatus.ACTIVE.value)
+        suspended = str(AccountStatus.SUSPENDED.value)
+        closed = str(AccountStatus.CLOSED.value)
 
         return [
             ["1001", "Eric", "Tarrant", "erictarrant@gmail.com", [
@@ -80,13 +85,14 @@ class ClientServicesWindow(MainWindow):
         Clears client number, error messages, any client details as well as
         the account table and lastly disables the search button.
         """
-        
         self._client_number_line_edit.clear()
-        self._search_error_label.setText("")
-        self._name_label.setText("")
-        self._email_label.setText("")
+        self._search_error_label.clear()
+        self._search_error_label.hide()
+        self._name_label.clear()
+        self._email_label.clear()
         self._account_table.setRowCount(0)
-        self._search_button.setEnabled(False)
+        self._search_button.setEnabled(True)
+        self._client_number_line_edit.setFocus()
 
     @Slot()
     def __on_exit_triggered(self) -> None:
@@ -106,37 +112,70 @@ class ClientServicesWindow(MainWindow):
     
     @Slot()
     def __on_input_changed(self) -> None:
-        self._search_error_label.setText("")
-        client_number_is_valid = self._client_number_line_edit.text().strip() != ""
-        self._search_button.setEnabled(client_number_is_valid)
+        """Changes to the client number input.
 
+        Clears all search error message and then enables the search button only
+        when the input is not blank.
+        """
+        self._name_label.clear()
+        self._email_label.clear()
+        self._search_error_label.clear()
+        self._search_error_label.hide()
+        self._account_table.setRowCount(0)
+        self._search_button.setEnabled(True)
+        self._client_number_line_edit.setFocus()
+        
     @Slot()
     def __on_search_button_clicked(self) -> None:
+        """Handles the click of the search button.
+
+        This function looks up the client matching the entered client number. If found,
+        it will display the client's name, email, and accounts in the account table.
+        If it does not display one of those options, it will show an error message.
+        """
+        self._client_number_line_edit.setFocus()
+        self._client_number_line_edit.selectAll()
+
         client_id = self._client_number_line_edit.text().strip()
+
         self._account_table.setRowCount(0)
-        self._name_label.setText("")
-        self._email_label.setText("")
-        self._search_error_label.setText("")
+        self._name_label.clear()
+        self._email_label.clear()
+        self._search_error_label.clear()
+        self._search_error_label.hide()
 
         for client in self.__clients:
             if client[0] == client_id:
+
                 self._name_label.setText(f"{client[1]} {client[2]}")
                 self._email_label.setText(client[3])
 
                 for account in client[4]:
                     row = self._account_table.rowCount()
                     self._account_table.insertRow(row)
+
                     self._account_table.setItem(row, 0, QTableWidgetItem(account[0]))
-                    self._account_table.setItem(row, 1, QTableWidgetItem(f"${account[2]}"))
-                    self._account_table.setItem(row, 2, QTableWidgetItem(account[3]))
+                    self._account_table.setItem(row, 1, QTableWidgetItem(f"${float(account[2]):,.2f}"))
+                    self._account_table.setItem(row, 2, QTableWidgetItem(
+                            AccountStatus(int(account[3])).name))
+                    self._search_button.setEnabled(False)
                 return
+        self._search_error_label.setText("Client not found")
+        self._search_error_label.show()
 
-        self._search_error_label.setText(f"Client number {client_id} not found.")
 
-
-    
     @Slot(int, int)
     def __on_account_selected(self, row: int, column: int) -> None:
+        """Handles the double-click of a cell in the account table.
+
+        Opens the transaction dialog for the account in the selected row. If the
+        dialog closes with the result code of 0, the stored account balance and
+        the balance shown in the table are updated.
+
+        Args:
+            row (int): The row of the cell that was double-clicked.
+            column (int): The column of the cell that was double-clicked.
+        """
         item = self._account_table.item(row, 0)
         if item is None:
             return
