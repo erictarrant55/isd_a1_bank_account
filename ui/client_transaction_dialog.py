@@ -4,7 +4,6 @@ from PySide6.QtWidgets import (
     QDialog,
     QLabel,
     QMessageBox,
-    QPushButton,
     QVBoxLayout,
 )
 
@@ -16,7 +15,7 @@ from ui.base.transaction_dialog import TransactionDialog
 class ClientTransactionDialog(TransactionDialog):
     """Represents a dialog window for processing a deposit or withdrawal on a client's bank account."""
     def __init__(self, account: BankAccount):
-        """Initialize the Account Details window.
+        """Initialize the Account Transaction window.
         
         Args:
             account (BankAccount): The bank account the transaction will be applied to.

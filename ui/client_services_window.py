@@ -65,19 +65,22 @@ class ClientServicesWindow(MainWindow):
         closed = str(AccountStatus.CLOSED.value)
 
         return [
-            ["1001", "Eric", "Tarrant", "erictarrant@gmail.com", [
-                ["10001", "1001", "100.00", active],
-            ]],
-            ["1002", "Oliver", "Sykes", "oliversykes@gmail.com", [
-                ["10002", "1002", "500.00", active],
-            ]],
-            ["1003", "Corey", "Taylor", "coreytaylor@gmail.com", [
-                ["10003", "1003", "1500.00", active],
-            ]],
-            ["1004", "Viggo", "Bjorck", "nhlcalderwinner2027@gmail.com", [
-                ["10004", "1004", "2300.00", active],
-            ]],
-        ]
+        ["1001", "Eric", "Tarrant", "erictarrant@gmail.com", [
+            ["10001", "1001", "100.00", active],
+            ["10002", "1001", "500.00", inactive],
+        ]],
+        ["1002", "Oliver", "Sykes", "oliversykes@gmail.com", [
+            ["10003", "1002", "500.00", active],
+        ]],
+        ["1003", "Corey", "Taylor", "coreytaylor@gmail.com", [
+            ["10004", "1003", "1500.00", active],
+            ["10005", "1003", "750.00", suspended],
+        ]],
+        ["1004", "Viggo", "Bjorck", "viggo@email.com", [
+            ["10006", "1004", "2300.00", active],
+            ["10007", "1004", "200.00", closed],
+        ]],
+            ]
 
     def __reset_ui(self) -> None:
         """Resets the window to the original state
@@ -158,11 +161,10 @@ class ClientServicesWindow(MainWindow):
                     self._account_table.setItem(row, 1, QTableWidgetItem(f"${float(account[2]):,.2f}"))
                     self._account_table.setItem(row, 2, QTableWidgetItem(
                             AccountStatus(int(account[3])).name))
-                    self._search_button.setEnabled(False)
+                self._search_button.setEnabled(False)
                 return
         self._search_error_label.setText("Client not found")
         self._search_error_label.show()
-
 
     @Slot(int, int)
     def __on_account_selected(self, row: int, column: int) -> None:
@@ -187,6 +189,11 @@ class ClientServicesWindow(MainWindow):
             if client[0] == client_id:
                 for account_data in client[4]:
                     if account_data[0] == account_id:
+                        status = AccountStatus(int(account_data[3]))
+
+                        if status != AccountStatus.ACTIVE:
+                            return
+
                         account = BankAccount(
                             int(account_data[0]),
                             int(account_data[1]),
