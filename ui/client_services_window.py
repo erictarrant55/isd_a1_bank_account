@@ -13,15 +13,25 @@ from account.client import Client
 from account.bank_account import BankAccount
 
 class ClientServicesWindow(MainWindow):
+    """Represents the main window manage accounts of clients."""
 
     def __init__(self):
+        """Initializes a new instance of the ClientServicesWindow class.
+
+        Sets the window title, initializes the widgets and loads the client data.
+        """
         super().__init__()
         self.setWindowTitle("Yarrow-Mullein Bank :: Client Services")
         self.__initialize_widgets()
         self.__clients = self.load_client_data()
 
     def __initialize_widgets(self) -> None:
-        """Init the widgets in the window."""
+        """Initializes the widgets in the window.
+        
+        This function creates placeholder text, connects the menu actions, input field,
+        search button, and account table to their handlers, and as well
+        resets the window to its default state.
+        """
         self._client_number_line_edit.setPlaceholderText("Client Number")
         self._search_button.setDefault(True)
 
@@ -42,6 +52,10 @@ class ClientServicesWindow(MainWindow):
         list[list[str, str, str, str, list[list[str, str, str, str], ]], ]
         client:  ["client id", "first name", "last name", "email", [accounts]]
         account: ["account id", "client id", "balance", "status"]
+        
+        Returns:
+            list: The client records, each containing the client's details and
+                a list of that client's accounts.
         """
         active = str(AccountStatus.ACTIVE.value)
 
@@ -61,6 +75,12 @@ class ClientServicesWindow(MainWindow):
         ]
 
     def __reset_ui(self) -> None:
+        """Resets the window to the original state
+        
+        Clears client number, error messages, any client details as well as
+        the account table and lastly disables the search button.
+        """
+        
         self._client_number_line_edit.clear()
         self._search_error_label.setText("")
         self._name_label.setText("")
@@ -70,14 +90,17 @@ class ClientServicesWindow(MainWindow):
 
     @Slot()
     def __on_exit_triggered(self) -> None:
+        """Handles the Exit action by closing the window."""
         self.close()
 
     @Slot()
     def __on_clear_triggered(self) -> None:
+        """Handles the Clear action by resetting the window to its default state."""    
         self.__reset_ui()
 
     @Slot()
     def __on_about_triggered(self) -> None:
+        """Handles the About action by displaying the About dialog."""
         dialog = AboutDialog()
         dialog.exec()
     

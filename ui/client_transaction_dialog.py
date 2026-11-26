@@ -13,16 +13,25 @@ from ui.base.transaction_dialog import TransactionDialog
 
 
 class ClientTransactionDialog(TransactionDialog):
-
+    """Represents a dialog window for processing a deposit or withdrawal on a client's bank account."""
     def __init__(self, account: BankAccount):
-        """Initialize the Account Details window."""
+        """Initialize the Account Details window.
+        
+        Args:
+            account (BankAccount): The bank account the transaction will be applied to.
+        """
         super().__init__()
         self.setWindowTitle("Yarrow-Mullein Bank :: Account Details")
         self.__account = account
         self.__initialize_widgets()
 
     def __initialize_widgets(self) -> None:
-        """Init the widgets in the window."""
+        """Initializes the widgets in the window.
+
+        Displays the account number as well as the current balance, this 
+        then clears the transaction type selection and error message, and connects 
+        the process transaction button to its click handler.
+        """
         self._account_number_label.setText(str(self.__account.account_id))
         self._current_balance_label.setText(f"${self.__account.balance:,.2f}")
         self._transaction_type_combobox.setCurrentIndex(-1)
@@ -34,6 +43,18 @@ class ClientTransactionDialog(TransactionDialog):
 
     @Slot()
     def __on_process_transaction_button(self) -> None:
+        """This function handles the click of the process transaction button.
+
+        Validates that a transaction type is selected and that the amount is a
+        positive number, it will display an error message if the checks fail. If
+        the input is valid, it will ask the user to confirm the transaction:
+
+            Yes: this applies the deposit or withdrawal to the account and closes the
+            dialog. If the transaction fails, an error will be raised and the
+            dialog closes with a result code of 1.
+            No: closes the dialog without processing the transaction.
+            Cancel: leaves the dialog open so the user can make changes.
+        """
         if self._transaction_type_combobox.currentIndex() == -1:
             self._transaction_error_label.setText("Please choose a transaction type.")
             return
@@ -46,7 +67,6 @@ class ClientTransactionDialog(TransactionDialog):
             return
         self._transaction_error_label.clear()
         transaction_type = self._transaction_type_combobox.currentText()
-
         amount_formatted = f"${amount:,.2f}"
 
         # Confirmation for message box
@@ -86,7 +106,11 @@ class AboutDialog(QDialog):
     """Represents a dialog window displaying information about the application."""
 
     def __init__(self):
-        """Initializes a new instance of the AboutDialog class."""
+        """Initializes a new instance of the AboutDialog class.
+
+        Builds a centered, vertically stacked layout showing the application
+        name, version, author, and contact email.
+        """
         super().__init__()
 
         self.setWindowTitle("About Yarrow-Mullein Bank")
