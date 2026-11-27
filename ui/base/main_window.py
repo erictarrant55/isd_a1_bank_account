@@ -101,9 +101,7 @@ class MainWindow(QMainWindow):
 
         container.setSizePolicy(QSizePolicy.Policy.Fixed,
                                 QSizePolicy.Policy.Fixed)
-
         self._search_button = search_button
-
         return container
 
     def __initialize_client_groupbox(self) -> QGroupBox:
@@ -139,9 +137,7 @@ class MainWindow(QMainWindow):
             QGroupBox: A GroupBox containing the accounts table.
         """
 
-        COLUMN_HEADERS = ["Account #",
-                          "Balance",
-                          "Status"]
+        COLUMN_HEADERS = ["Account #","Balance","Status"]
 
         groupbox = QGroupBox("Accounts")
         layout = QHBoxLayout(groupbox)
@@ -160,7 +156,6 @@ class MainWindow(QMainWindow):
         header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
 
         layout.addWidget(self._account_table)
-
         return groupbox
 
     def keyPressEvent(self, event) -> None:

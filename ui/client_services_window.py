@@ -76,7 +76,7 @@ class ClientServicesWindow(MainWindow):
             ["10004", "1003", "1500.00", active],
             ["10005", "1003", "750.00", suspended],
         ]],
-        ["1004", "Viggo", "Bjorck", "viggo@email.com", [
+        ["1004", "Viggo", "Bjorck", "calderwinner2027@gmail.com.com", [
             ["10006", "1004", "2300.00", active],
             ["10007", "1004", "200.00", closed],
         ]],
@@ -197,14 +197,13 @@ class ClientServicesWindow(MainWindow):
                         account = BankAccount(
                             int(account_data[0]),
                             int(account_data[1]),
-                            float(account_data[2]),
-                        )
+                            float(account_data[2]),)
+                        
                         dialog = ClientTransactionDialog(account)
                         if dialog.exec() == 0:
                             account_data[2] = f"{account.balance:.2f}"
                             self._account_table.setItem(
-                                row, 1, QTableWidgetItem(f"${account.balance:.2f}")
-                            )
+                                row, 1, QTableWidgetItem(f"${account.balance:.2f}"))
                         return
 
     

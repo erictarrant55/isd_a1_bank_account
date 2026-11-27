@@ -50,11 +50,12 @@ class ClientTransactionDialog(TransactionDialog):
         positive number, it will display an error message if the checks fail. If
         the input is valid, it will ask the user to confirm the transaction:
 
-            Yes: this applies the deposit or withdrawal to the account and closes the
-            dialog. If the transaction fails, an error will be raised and the
-            dialog closes with a result code of 1.
-            No: closes the dialog without processing the transaction.
-            Cancel: leaves the dialog open so the user can make changes.
+        Yes: this applies the deposit or withdrawal to the account and closes the
+        dialog. If the transaction fails, an error will be raised and the
+        dialog closes with a result code of 1.
+            
+        No: closes the dialog without processing the transaction.
+        Cancel: leaves the dialog open so the user can make changes.
         """
         if self._transaction_type_combobox.currentIndex() == -1:
             self._transaction_error_label.setText("Please choose a transaction type.")
@@ -120,7 +121,7 @@ class AboutDialog(QDialog):
 
         app_name_label = QLabel("Yarrow-Mullein Bank")
         app_name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        app_name_label.setStyleSheet("font-size: 20pt;")
+        app_name_label.setStyleSheet("font-size: 20pt; font-weight: bold;")
 
         version_label = QLabel("Version 1.0.0")
         version_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -134,6 +135,4 @@ class AboutDialog(QDialog):
         layout.addWidget(version_label)
         layout.addWidget(author_label)
         layout.addWidget(email_label)
-
         self.setLayout(layout)
-
