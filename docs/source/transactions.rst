@@ -1,11 +1,11 @@
 transactions
-==========
+============
 
 Submodules
 ----------
 
 transaction.bank\_transfer\_transaction module
-----------------------------------
+----------------------------------------------
 
 .. automodule:: transaction.bank_transfer_transaction
    :members:
@@ -13,17 +13,17 @@ transaction.bank\_transfer\_transaction module
    :undoc-members:
 
 transaction.credit\_card\_transaction module
--------------------------------------
+---------------------------------------------
 
 .. automodule:: transaction.credit_card_transaction
    :members:
    :show-inheritance:
    :undoc-members:
 
-transaction.transaction.status
--------------------------------------
+transaction.status module
+-------------------------
 
-.. automodule:: transaction.transaction.status
+.. automodule:: transaction.status
    :members:
    :show-inheritance:
    :undoc-members:
