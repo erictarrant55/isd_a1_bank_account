@@ -89,3 +89,28 @@ Client ID 1001 : Eric Tarrant
 Client ID 1002 : Oliver Sykes
 Client ID 1003 : Corey Taylor
 Client ID 1004 : Viggo Bjorck (Will win the calder in the NHL this year, the best jet)
+
+# Assignment 5
+
+In assignment 5, I created a .exe installer file for the the Yarrow-Mullein Bank Account Manager.
+
+# Features
+
+- Install the bank account manager to any pc
+- Customizable installation
+- Can view different licenses
+
+# What I learned
+
+- How to create installers
+- how to use pyinstaller
+- How to use Sphinx
+- The different types of installation text
+- Being able to create a live server of documentation
+- How to generate docs for the live server
+
+# Thank You
+
+Thank you for teaching the course Michael, I had a great time and learned a lot!
+
+Have a Great Break!
