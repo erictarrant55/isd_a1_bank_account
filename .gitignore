@@ -29,6 +29,8 @@ MANIFEST
 # PyInstaller
 *.manifest
 *.spec
+BankAccountManager_Setup.exe
+
 
 # Installer logs
 pip-log.txt
